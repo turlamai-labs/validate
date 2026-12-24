@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Allow manual runs so a stale failed run can be replaced without a code push.
+  workflow_dispatch:
 
 permissions:
   contents: read
