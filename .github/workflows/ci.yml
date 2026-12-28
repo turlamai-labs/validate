@@ -24,6 +24,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The runner's Racket installation persists between jobs; drop the package
+      # of an earlier run so the current sources are installed fresh.
+      - name: Remove package left by an earlier run
+        shell: bash
+        run: |
+          for scope in installation user; do
+            raco pkg uninstall --force --batch --no-setup --scope "$scope" validate 2>/dev/null || true
+          done
+
       - name: Install package
         run: raco pkg install --auto --batch --link ${{ github.workspace }}
 
