@@ -1,5 +1,7 @@
 #lang info
 
+(define name "validate")
+
 (define collection "validate")
 (define version "0.1")
 (define deps '("base"))
